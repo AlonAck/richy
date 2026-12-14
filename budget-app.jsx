@@ -2424,6 +2424,7 @@ var IMPORT_STRINGS = {
     impDoneBody: "Alfred can now see {from} – {to}.",
     impDoneBody1: "Alfred can now see {from}.",
     impDoneMoney: "{out} went out and {in} came in.",
+    impDonePeriod: "Now showing {period}, so your Money in, Money out and savings rate include it.",
     impDone: "Done",
     impAnother: "Import another file",
     impTryAgain: "Try again",
@@ -2584,6 +2585,7 @@ var IMPORT_STRINGS = {
     impDoneBody: "אלפרד רואה עכשיו את {from} – {to}.",
     impDoneBody1: "אלפרד רואה עכשיו את {from}.",
     impDoneMoney: "{out} יצאו ו-{in} נכנסו.",
+    impDonePeriod: "מוצגת עכשיו התקופה {period}, כך שההכנסות, ההוצאות ושיעור החיסכון כוללים אותה.",
     impDone: "סיום",
     impAnother: "ייבוא קובץ נוסף",
     impTryAgain: "לנסות שוב",
@@ -2744,6 +2746,7 @@ var IMPORT_STRINGS = {
     impDoneBody: "يرى ألفريد الآن {from} – {to}.",
     impDoneBody1: "يرى ألفريد الآن {from}.",
     impDoneMoney: "خرج {out} ودخل {in}.",
+    impDonePeriod: "تُعرض الآن الفترة {period}، فيشملها الدخل والإنفاق ونسبة الادخار.",
     impDone: "تم",
     impAnother: "استيراد ملف آخر",
     impTryAgain: "حاول مجددًا",
@@ -2904,6 +2907,7 @@ var IMPORT_STRINGS = {
     impDoneBody: "Теперь Альфред видит {from} – {to}.",
     impDoneBody1: "Теперь Альфред видит {from}.",
     impDoneMoney: "Ушло {out}, пришло {in}.",
+    impDonePeriod: "Теперь показан период {period}: он учтён в доходах, расходах и норме сбережений.",
     impDone: "Готово",
     impAnother: "Импортировать ещё файл",
     impTryAgain: "Попробовать снова",
@@ -3322,6 +3326,23 @@ function inPeriod(dateISO, w) {
   if (!dateISO) return false;
   if (!w || w.unit === "all") return true;
   return dateISO >= w.from && dateISO <= w.end;
+}
+// The smallest period that holds a whole stretch of dates - a month if it fits,
+// then a quarter, then a year, else "all". Walks back from the current period
+// (so the closest fit wins) and uses periodWindow itself, so calendar and
+// rolling windows are both honoured. Returns { unit, back }, ready for the
+// app-wide period setter. A bank statement is nearly always about a past
+// period, so this is how an import brings its own numbers into view.
+function periodFitting(from, to, opts) {
+  var tries = [["month", 60], ["quarter", 20], ["year", 8]];
+  for (var i = 0; i < tries.length; i++) {
+    for (var back = 0; back <= tries[i][1]; back++) {
+      var w = periodWindow({ unit: tries[i][0], back: back }, opts);
+      if (w.from <= from && to <= w.end) return { unit: tries[i][0], back: back };
+      if (w.end < to) break;   // every window further back ends even earlier
+    }
+  }
+  return { unit: "all", back: 0 };
 }
 // The earliest dated row, so "All time" starts where the ledger does.
 function firstTxDate(tx) {
@@ -17040,6 +17061,19 @@ function impLabel(l) {
   var s = l.desc && l.details ? l.desc + " · " + l.details : (l.desc || l.details || "");
   return (s.replace(/\s+/g, " ").trim() || "Bank transaction").slice(0, 80);
 }
+// The dates of the rows an import adds that count toward money in / money out
+// (periodFlow's own rules: not transfers, not pending, not still ahead of
+// today), as { from, to } - or null when none do. This is the stretch of time
+// the app-wide period has to cover for the import to show up in the numbers.
+function impFlowSpan(rows, todayISO) {
+  var from = "", to = "";
+  (rows || []).forEach(function(t) {
+    if (!t || !t.date || t.pending || t.date > todayISO || isTransfer(t) || isOpening(t)) return;
+    if (!from || t.date < from) from = t.date;
+    if (!to || t.date > to) to = t.date;
+  });
+  return from ? { from: from, to: to } : null;
+}
 // One Richy transaction, shaped exactly like the ones the add sheet writes.
 function impMakeTx(l, info, cats, id) {
   var tx = { id: id, type: l.dir === "out" ? "expense" : "income", amount: Math.round(l.amount * 100) / 100, label: impLabel(l), date: l.date, repeat: "none", pending: false };
@@ -21047,6 +21081,9 @@ function StatementImport(props) {
             {done.from === done.to ? impT("impDoneBody1", { from: impDay(done.from) }) : impT("impDoneBody", { from: impDay(done.from), to: impDay(done.to) })}
             {" "}{impT("impDoneMoney", { out: dollars(done.out), "in": dollars(done.inn) })}
           </p>
+        )}
+        {done && done.count > 0 && bal && bal.period && (
+          <p style={{ margin: "6px auto 0", fontSize: 13.5, color: T.ink3, lineHeight: 1.45 }}>{impT("impDonePeriod", { period: bal.period })}</p>
         )}
         {bal && bal.kind !== "none" && (
           <div className="rc-imp-step" style={balCard}>
@@ -43813,6 +43850,22 @@ export default function App() {
     var plan = impBalancePlan(tx, rows, bank);
     var nextTx = impAnchorBalance(tx, rows, bank);
     var balOut = { kind: plan.kind, date: plan.date || "", balance: mainSpendBalance(nextTx), was: mainSpendBalance(tx) };
+    // The app-wide period opens on the current one, but a statement is nearly
+    // always about a past stretch: left alone, its rows sit outside the window
+    // and Money in, Money out and the savings rate keep reading the old
+    // numbers. Move the period to the smallest one that holds the whole
+    // import - unless the one on screen already does - and say so on the
+    // last screen (balOut.period).
+    var flowSpan = impFlowSpan(rows, new Date().toISOString().slice(0, 10));
+    if (flowSpan) {
+      var holdsSpan = period.unit === "all" || (period.from <= flowSpan.from && flowSpan.to <= period.end);
+      if (!holdsSpan) {
+        var fitOpts = { mode: periodMode, lang: lang };
+        var fit = periodFitting(flowSpan.from, flowSpan.to, fitOpts);
+        setPeriodSel(fit);
+        balOut.period = periodWindow(fit, fitOpts).label;
+      }
+    }
     var was = csvImport || {};
     var from = (report && report.from) || "", to = (report && report.to) || "";
     // The span the imports cover, so an older file brought in after a newer
