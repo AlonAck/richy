@@ -72,13 +72,16 @@ const IMP_VARS = [...new Set([...SRC.matchAll(/^var (IMP_[A-Z0-9_]+) = /gm)].map
 // The app helpers it uses. Pulled from the same file, so a change to how the
 // app normalises a shop name is a change these tests see.
 const APP_FNS = ["normalizeMerchant", "shopKey", "catById", "catByName", "isOpening", "isTransfer", "dayGap", "round2", "balanceAsOf", "balanceAt", "mainSpendBalance",
-  "keywordCatName", "catMatchText", "catWordChar", "catHasKeyword"];
-const APP_VARS = ["IMPORT_CAT_KEYWORDS", "CURRENCY_OPTIONS", "DEFAULT_CATEGORIES"];
+  "keywordCatName", "keywordCatIn", "catMatchText", "catWordChar", "catHasKeyword",
+  // The app-wide period: an import has to land inside it to show in Money in / out.
+  "periodCopy", "periodWindow", "periodFitting", "periodFlow", "inPeriod", "isTrip", "addDaysISO", "daysBetweenISO", "weekStartOf", "monthStartOf", "monthEndOf", "ymShift"];
+const APP_VARS = ["IMPORT_CAT_KEYWORDS", "CURRENCY_OPTIONS", "DEFAULT_CATEGORIES", "PERIOD_UNITS", "PERIOD_ROLL_DAYS", "PERIOD_LOCALE", "PERIOD_COPY"];
 
 const body = [
   // Stand-ins for the browser and the app shell. Nothing here leaves the machine.
   "var CLOUD = { getIdToken: function() { return Promise.resolve(null); } };",
   "function alfredApiUrl() { return 'http://localhost/api/chat'; }",
+  "var _lang = { code: 'en' };",
   ...APP_VARS.map((n) => grab("var", n)),
   ...APP_FNS.map((n) => grab("function", n)),
   ...IMP_VARS.map((n) => grab("var", n)),
