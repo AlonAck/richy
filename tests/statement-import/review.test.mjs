@@ -23,7 +23,7 @@ const CATS = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
 const TODAY = "2026-09-24";
 const catId = (name) => CATS.find((c) => c.name === name).id;
 
-// Alfred, stood in for: a Leumi file reads the way Leumi reads, a plain
+// Richard, stood in for: a Leumi file reads the way Leumi reads, a plain
 // "Date,Description,Amount" file the simple way, anything else is not a
 // statement. Sorting files the obvious shops.
 const SIMPLE = answer([{ headerRow: 0, firstRow: 1, dateOrder: "YMD", amount: { column: 2 } }], [], { currency: "USD" });

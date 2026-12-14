@@ -78,7 +78,7 @@ const APP_VARS = ["IMPORT_CAT_KEYWORDS", "CURRENCY_OPTIONS", "DEFAULT_CATEGORIES
 const body = [
   // Stand-ins for the browser and the app shell. Nothing here leaves the machine.
   "var CLOUD = { getIdToken: function() { return Promise.resolve(null); } };",
-  "function alfredApiUrl() { return 'http://localhost/api/chat'; }",
+  "function richardApiUrl() { return 'http://localhost/api/chat'; }",
   ...APP_VARS.map((n) => grab("var", n)),
   ...APP_FNS.map((n) => grab("function", n)),
   ...IMP_VARS.map((n) => grab("var", n)),

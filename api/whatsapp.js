@@ -1,6 +1,6 @@
 // WhatsApp Alerts — DECOMMISSIONED 2026-09-10, per Alon's decision.
 //
-// This feature (Alfred Watch alerts delivered over WhatsApp) is being removed
+// This feature (Richard Watch alerts delivered over WhatsApp) is being removed
 // entirely rather than fixed, because it was flagged as a launch blocker twice
 // over: account deletion never erased the whatsappPhones/{phone} -> uid mapping
 // (making privacy.html's erasure claim false), and the feature sent data to

@@ -1,4 +1,4 @@
-// What a correct reading from Alfred looks like for each fixture, in exactly
+// What a correct reading from Richard looks like for each fixture, in exactly
 // the shape api/_import.js holds him to (READ_SCHEMA). The offline tests feed
 // these to the shipping code as if they had come back from the server; the
 // live test compares his real answers against the transactions these produce.

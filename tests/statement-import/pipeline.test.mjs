@@ -1,5 +1,5 @@
 // The whole import, file to review list, with the server replaced by a
-// stand-in that answers the way Alfred should (answers.mjs) - or badly, or
+// stand-in that answers the way Richard should (answers.mjs) - or badly, or
 // not at all. What is checked is what the user would see: which lines, which
 // categories, what was set aside as already in Richy, and what is remembered.
 //
@@ -18,7 +18,7 @@ const MARKERS = {
   LEUMI: "משכורת חודש אוגוסט", ISRACARD: "לחיוב בתאריך", CAL_REFUND: "זיכוי זארה", TRAILING_MINUS: "4210.35-",
   CARD_SECTIONS: "BOOKING.COM", ENGLISH: "Grocery Store", MARKED: "TESCO STORES"
 };
-// How Alfred sorts the shops in these files.
+// How Richard sorts the shops in these files.
 const SORTS = [
   [/משכורת|PAYROLL|Salary/i, "income", "Salary"], [/שופרסל|רמי לוי|Grocery|TESCO/i, "purchase", "Food"],
   [/ישראכרט/, "card_bill", ""], [/פיקדון/, "own_transfer", ""], [/ביט|פייבוקס/, "person", "Other"],
@@ -76,7 +76,7 @@ let leumiLearned;
   eq("source", res.source, "alfred");
   const fp = Object.keys(res.learned.layouts);
   eq("the reading is handed back to be saved", fp.length, 1);
-  check("Alfred's sure answers are handed back per shop", res.learned.shops[byLabel(res, "שופרסל")[0].group].category === "Food", res.learned.shops);
+  check("Richard's sure answers are handed back per shop", res.learned.shops[byLabel(res, "שופרסל")[0].group].category === "Food", res.learned.shops);
   check("a person is never remembered", !res.learned.shops[bit.group]);
   leumiLearned = res.learned;
   const t = impTotals(res.items.map((i) => i.tx));
@@ -155,7 +155,7 @@ section("a reading that does not hold up");
     }
   });
   const res = await impRun([{ file: fileOf("CAL_REFUND") }], ctxWith(server));
-  eq("Alfred is asked a second time", calls.importRead, 2);
+  eq("Richard is asked a second time", calls.importRead, 2);
   check("with what went wrong", /column c1|No row/.test(calls.feedback[1] || ""), calls.feedback[1]);
   eq("and the second reading is used", res.items.length, 5);
 }
@@ -201,12 +201,12 @@ section("what the user already said");
   const res = await impRun([{ file: fileOf("LEUMI") }], ctxWith(server, { shopCats, tx: history }));
   eq("a category the user chose for a shop wins", byLabel(res, "שופרסל")[0].tx.category, "Shopping");
   eq("then the user's own history", byLabel(res, "פנגו")[0].tx.category, "Housing");
-  eq("neither is sent to Alfred", calls.sortLines, 4);
+  eq("neither is sent to Richard", calls.sortLines, 4);
 }
 {
   const { server } = stubServer();
   const res = await impRun([{ file: fileOf("CARD_SECTIONS") }], ctxWith(server));
-  check("a line Alfred calls a total is dropped", !res.items.some((i) => /סה"כ/.test(i.tx.label)));
+  check("a line Richard calls a total is dropped", !res.items.some((i) => /סה"כ/.test(i.tx.label)));
 }
 
 section("PDFs and screenshots");
@@ -233,7 +233,7 @@ section("PDFs and screenshots");
   const { server } = stubServer({ doc: () => ({ statement: "other", currency: "", rows: [], problem: "This looks like a receipt, not a statement." }) });
   let err = null;
   try { await impReadDoc({ kind: "doc", mediaType: "application/pdf", data: "x", name: "r.pdf" }, ctxWith(server)); } catch (e) { err = e; }
-  eq("a document that is not a statement says so, in Alfred's words", err && [err.impCode, err.impDetail], ["not-statement", "This looks like a receipt, not a statement."]);
+  eq("a document that is not a statement says so, in Richard's words", err && [err.impCode, err.impDetail], ["not-statement", "This looks like a receipt, not a statement."]);
 }
 
 section("several files at once");

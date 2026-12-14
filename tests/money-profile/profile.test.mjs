@@ -15,7 +15,7 @@ import { section, check, eq, done } from "../statement-import/harness.mjs";
 
 const {
   moneyProfile, keepingState, calmLeakTypes, planSpendRoom, starterBudgets, starterKeep, moneyProfileBlock,
-  deriveMoneyStory, alfredWatch, monthVerdict, findMoney, setActiveMoneyProfile, activeMoneyProfile,
+  deriveMoneyStory, richardWatch, monthVerdict, findMoney, setActiveMoneyProfile, activeMoneyProfile,
   planMonthBasis, keepBarPct, greenRuleFor, greenJudge, greenMonthCopy, dreamMonthState, offlineMonthRead, offlineTipsFor, offlineSavingsAnswer, nextMoveSavingsBar, dollars,
   PROFILE_STRINGS, STAGES, SITUATIONS, SAVE_HABITS, DREAMS, LEAK_OPTIONS, DEFAULT_CATEGORIES
 } = app;
@@ -96,7 +96,7 @@ section("the profile itself");
 // ---------------------------------------------------------------------------
 section("the teenager's month, as the app used to read it");
 {
-  const w = alfredWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [], profile: NOBODY });
+  const w = richardWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [], profile: NOBODY });
   const types = w.leaks.map((l) => l.type);
   check("his everyday spending was filed as leaks", types.includes("drift") || types.includes("jump"), types);
   eq("and nothing was set aside as 'worth knowing'", w.notes.length, 0);
@@ -105,7 +105,7 @@ section("the teenager's month, as the app used to read it");
 // ---------------------------------------------------------------------------
 section("the teenager's month, read against his own answers");
 {
-  const w = alfredWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [], profile: TEEN });
+  const w = richardWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [], profile: TEEN });
   const leakTypes = w.leaks.map((l) => l.type);
   check("no small-purchase leak", !leakTypes.includes("drift"), leakTypes);
   check("no 'category jumped' leak for a bigger month out", !leakTypes.includes("jump"), leakTypes);
@@ -157,7 +157,7 @@ section("an adult who is NOT meeting their own plan still hears about it");
   // the bar is met, so check the other side with a month that overspends.
   const adult = moneyProfile({ lifeStage: "Working", situation: "own", saveHabit: "lots" });
   const heavy = TEEN_TX.map((t) => (t.date.slice(0, 7) === "2026-09" && t.type === "income") ? Object.assign({}, t, { amount: 700 }) : t);
-  const w = alfredWatch({ tx: heavy, categories: CATS, budgets: [], goals: [], profile: adult });
+  const w = richardWatch({ tx: heavy, categories: CATS, budgets: [], goals: [], profile: adult });
   check("below their own bar: not on track", w.keeping.onTrack === false, w.keeping);
   check("so small purchases are still a leak for them", w.leaks.some((l) => l.type === "drift" || l.type === "jump"), w.leaks.map((l) => l.type));
 }
@@ -229,7 +229,7 @@ section("a budget cap run past, while still keeping their own bar");
   const exp = sep.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
   const rate = Math.round((inc - exp) / inc * 100);
 
-  const w = alfredWatch({ tx: TEEN_TX, categories: CATS, budgets: caps, goals: [], profile: TEEN });
+  const w = richardWatch({ tx: TEEN_TX, categories: CATS, budgets: caps, goals: [], profile: TEEN });
   check("not a risk", !w.risks.some((r) => r.type === "pace"), w.risks.map((r) => r.title));
   const note = w.notes.find((n) => n.type === "pace");
   check("still visible, as worth knowing", !!note, w.notes.map((n) => n.type));
@@ -237,7 +237,7 @@ section("a budget cap run past, while still keeping their own bar");
   check("no warning wording", !!note && !/already|over\b|short/i.test(note.title), note && note.title);
   eq("the month still reads as good", monthVerdict({ watch: w, savingsRate: rate, hasIncome: true }).level, "good");
 
-  const old = alfredWatch({ tx: TEEN_TX, categories: CATS, budgets: caps, goals: [], profile: NOBODY });
+  const old = richardWatch({ tx: TEEN_TX, categories: CATS, budgets: caps, goals: [], profile: NOBODY });
   check("unanswered: the alert stays, as before", old.risks.some((r) => r.type === "pace") && !old.notes.some((n) => n.type === "pace"));
   eq("unanswered: the old verdict", monthVerdict({ watch: old, savingsRate: rate, hasIncome: true }).level,
     legacyVerdict({ watch: old, savingsRate: rate, hasIncome: true }).level);
@@ -252,7 +252,7 @@ section("a budget cap run past, while still keeping their own bar");
   tx.push(spend("2026-09-02", 300, "Groceries and life", "c2"));
   [3, 7, 11, 15, 19].forEach((d) => tx.push(spend("2026-09-" + String(d).padStart(2, "0"), 300, "Night out", "c5")));
   const adult = moneyProfile({ lifeStage: "Working", situation: "own", saveHabit: "lots" });
-  const w = alfredWatch({ tx, categories: CATS, budgets: [{ catId: "c5", category: "Entertainment", limit: 1000 }], goals: [], profile: adult });
+  const w = richardWatch({ tx, categories: CATS, budgets: [{ catId: "c5", category: "Entertainment", limit: 1000 }], goals: [], profile: adult });
   check("on track so far this month", w.keeping.onTrack === true, w.keeping);
   check("but the pace would sink the bar: still a risk", w.risks.some((r) => r.type === "pace"), w.risks.map((r) => r.title));
   check("and not softened into a note", !w.notes.some((n) => n.type === "pace"));
@@ -266,12 +266,12 @@ section("a retiree drawing on savings is not told the month 'ends short'");
   tx.push(pay("2026-09-01", 2000));
   tx.push(spend("2026-09-10", 2600, "Living costs", "c2"));
   const retired = moneyProfile({ lifeStage: "Retired" });
-  const w = alfredWatch({ tx, categories: CATS, budgets: [], goals: [], profile: retired });
+  const w = richardWatch({ tx, categories: CATS, budgets: [], goals: [], profile: retired });
   check("no cash-cliff risk", !w.risks.some((r) => r.type === "cliff"), w.risks.map((r) => r.title));
   const note = w.notes.find((n) => n.type === "cliff");
   check("said as drawing on savings", !!note && /from savings/.test(note.title), note && note.title);
   eq("a drawdown month is worth a look, not an alarm", monthVerdict({ watch: w, savingsRate: -30, hasIncome: true }).level, "watch");
-  const old = alfredWatch({ tx, categories: CATS, budgets: [], goals: [], profile: NOBODY });
+  const old = richardWatch({ tx, categories: CATS, budgets: [], goals: [], profile: NOBODY });
   check("unanswered: the cliff stays a risk, as before", old.risks.some((r) => r.type === "cliff"));
   eq("unanswered: and still needs attention", monthVerdict({ watch: old, savingsRate: -30, hasIncome: true }).level, "attention");
 }
@@ -320,11 +320,11 @@ section("a saver keeping less than usual, but still above the bar");
   tx.push(pay("2026-09-05", 3000));
   tx.push(spend("2026-09-12", 1800, "Groceries and life", "c2"));
   const saver = moneyProfile({ lifeStage: "Working", saveHabit: "most" });
-  const now = alfredWatch({ tx, categories: CATS, budgets: [], goals: [], profile: saver });
+  const now = richardWatch({ tx, categories: CATS, budgets: [], goals: [], profile: saver });
   check("not a warning for them", !now.risks.some((r) => r.type === "slip"), now.risks.map((r) => r.type));
   check("told, as worth knowing", now.notes.some((n) => n.type === "slip"), now.notes.map((n) => n.type));
   check("the note does not claim they beat a plan they did not", now.notes.filter((n) => n.type === "slip").every((n) => !/above your 50%/.test(n.subtitle)), now.notes.map((n) => n.subtitle));
-  const old = alfredWatch({ tx, categories: CATS, budgets: [], goals: [], profile: NOBODY });
+  const old = richardWatch({ tx, categories: CATS, budgets: [], goals: [], profile: NOBODY });
   check("unanswered: the warning stays, as before", old.risks.some((r) => r.type === "slip"));
 }
 
@@ -376,7 +376,7 @@ section("an account that never answered reads exactly as before");
   eq("starter budgets: every case matches the old code", sameB, budgets);
 
   eq("nothing is calmed", calmLeakTypes(TEEN_TX, NOBODY), null);
-  eq("no profile block for Alfred", moneyProfileBlock(NOBODY, null), "");
+  eq("no profile block for Richard", moneyProfileBlock(NOBODY, null), "");
 }
 
 // ---------------------------------------------------------------------------
@@ -384,7 +384,7 @@ section("the account's profile reaches the engine by default");
 {
   setActiveMoneyProfile(TEEN_ANSWERS);
   eq("active profile is the account's", activeMoneyProfile().stage, "teen");
-  const w = alfredWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [] });
+  const w = richardWatch({ tx: TEEN_TX, categories: CATS, budgets: [], goals: [] });
   check("so the leak list is calm without anyone passing it", !w.leaks.some((l) => l.type === "drift" || l.type === "jump"));
   check("and the Spotted Leaks list too", !findMoney(TEEN_TX, CATS).some((f) => f.type === "drift" || f.type === "jump"));
   setActiveMoneyProfile({});
@@ -393,7 +393,7 @@ section("the account's profile reaches the engine by default");
 }
 
 // ---------------------------------------------------------------------------
-section("what Alfred is told");
+section("what Richard is told");
 {
   const k = keepingState(TEEN_TX, TEEN);
   const block = moneyProfileBlock(TEEN, k);
@@ -529,7 +529,7 @@ section("the offline chat and the next-move card use their bar too");
 }
 
 // ---------------------------------------------------------------------------
-section("every Alfred chat that grades the user knows who they are");
+section("every Richard chat that grades the user knows who they are");
 {
   check("the Full Analysis chat carries the profile", /moneyProfileBlock\(faP, keepingState\(tx, faP\)\)/.test(SRC));
   check("the plan chat carries the profile", /moneyProfileBlock\(activeMoneyProfile\(\), null\)/.test(SRC));
@@ -539,7 +539,7 @@ section("every Alfred chat that grades the user knows who they are");
   check("understanding where it goes: patterns shown without judgment", /without judgment/.test(clarity), clarity);
   const partner = moneyProfileBlock(moneyProfile({ lifeStage: "Working", situation: "shared", coreProblem: "Planning finances with a partner" }), null);
   check("with a partner: shared costs counted", /shared costs/.test(partner), partner);
-  // Every answer to "what are you trying to achieve" changes the rules Alfred
+  // Every answer to "what are you trying to achieve" changes the rules Richard
   // is given - read straight off the option list, so a new one can't be missed.
   const base = moneyProfileBlock(moneyProfile({ lifeStage: "Working" }), null);
   const PROBLEMS = SRC.match(/var PROBLEM_OPTIONS = \[[\s\S]*?\];/)[0].match(/label: "([^"]+)"/g).map((s) => s.slice(8, -1));
@@ -563,7 +563,7 @@ section("the pact never claims a habit they don't have");
 section("a phone top-up and a bus card are bills, not subscriptions to cancel");
 {
   // A teenager's two fixed costs, paid the way teenagers pay them. The phone
-  // top-up used to be his biggest "leak" and Alfred's next move on the dashboard.
+  // top-up used to be his biggest "leak" and Richard's next move on the dashboard.
   const monthly = (label, amount, catId) => ["2026-06-18", "2026-07-18", "2026-08-18", "2026-09-18"].map((d) => spend(d, amount, label, catId));
   const found = (rows) => findMoney(rows, CATS, { profile: NOBODY }).filter((f) => f.type === "recurring").map((f) => f.merchant);
   eq("a phone top-up in Other is not a leak", found(monthly("Phone top-up", 90, "c11")), []);
@@ -614,16 +614,16 @@ section("the one thing they would put their money into");
   const missing = [];
   langs.forEach((l) => keys.forEach((k) => { if (!PROFILE_STRINGS[l][k]) missing.push(l + "." + k); }));
   eq("every string exists in all four languages", missing, []);
-  const named = langs.filter((l) => keys.some((k) => /Alfred|אלפרד|ריצ'רד|ريتشارد|Ричард/.test(PROFILE_STRINGS[l][k])));
+  const named = langs.filter((l) => keys.some((k) => /Richard|ריצ'רד|ריצ'רד|ريتشارد|Ричард/.test(PROFILE_STRINGS[l][k])));
   eq("none of them name the coach", named, []);
 
   check("answering only this question still counts as answered", moneyProfile({ dream: "business" }).answered === true);
   eq("an unknown id is ignored", moneyProfile({ dream: "yacht" }).dream, "");
 
-  // Alfred hears it in every prompt that carries the profile, with its own rule.
+  // Richard hears it in every prompt that carries the profile, with its own rule.
   const base = moneyProfileBlock(moneyProfile({ lifeStage: "Working" }), null);
   const sameAsBase = DREAMS.filter((d) => moneyProfileBlock(moneyProfile({ lifeStage: "Working", dream: d.id }), null) === base).map((d) => d.id);
-  eq("every answer changes what Alfred is told", sameAsBase, []);
+  eq("every answer changes what Richard is told", sameAsBase, []);
   const biz = moneyProfileBlock(moneyProfile({ lifeStage: "Working", dream: "business" }), null);
   check("business: recommendation first, then fitted to them", /Give your recommendation for it first/.test(biz) && /Building my own business/.test(biz), biz);
   check("business: pointed at the Business account, not talked out of it", /Business account/.test(biz) && /Do not talk them out of it/.test(biz), biz);
@@ -660,7 +660,7 @@ section("the one thing they would put their money into");
   check("the starter budgets are built with it", /saveHabit: saveHabit, dream: dream, coreProblem: coreProblem \}\);/.test(SRC));
   check("editable from the Financial Profile", /chipRow\(DREAMS\.map/.test(SRC));
   check("the dashboard shows its card", /\{dreamId && <DreamCard tx=\{tx\} profile=\{dreamP\} onBuild=\{dreamBuild\} \/>\}/.test(SRC));
-  check("Alfred's first suggested question is about it", /tr\("advisorQDream_" \+ activeMoneyProfile\(\)\.dream\)/.test(SRC));
+  check("Richard's first suggested question is about it", /tr\("advisorQDream_" \+ activeMoneyProfile\(\)\.dream\)/.test(SRC));
   check("Safe to Spend says what it holds back", /tr\("stsKeepsDream"\)/.test(SRC));
 }
 
@@ -719,22 +719,22 @@ section("the one thing, fitted to everything else they told us");
   eq("debt first: no monthly amount", [debt.dreamActive, debt.dreamMonthly, debt.planRate], [false, 0, 0]);
   eq("debt first: Safe to Spend holds nothing back for it", planSpendRoom(9000, 3000, debt), null);
   eq("debt first: the green month is the debt rule", greenRuleFor(Object.assign({}, BASE, { coreProblem: "Paying off debt" }), []).kind, "debt");
-  check("debt first: Alfred is told", /the debt comes first/.test(blockOf({ coreProblem: "Paying off debt" })));
+  check("debt first: Richard is told", /the debt comes first/.test(blockOf({ coreProblem: "Paying off debt" })));
   const debtB = starterBudgets(Object.assign({}, BASE, { leaks: [], coreProblem: "Paying off debt" }));
   eq("debt first: the starter budgets are the plain ones", debtB.map((x) => x.limit), legacySuggestBudgets("9000", "4500", []).map((x) => x.limit));
 
   // Retired: may be living on savings by design.
   const ret = with_({ lifeStage: "Retired" });
   eq("retired: nothing held back, no dream green rule", [ret.dreamMonthly, greenRuleFor(Object.assign({}, BASE, { lifeStage: "Retired" }), []).kind], [0, "base"]);
-  check("retired: Alfred is told why", /retired and may be living on savings/.test(blockOf({ lifeStage: "Retired" })));
+  check("retired: Richard is told why", /retired and may be living on savings/.test(blockOf({ lifeStage: "Retired" })));
 
   // Others depend on them: a smaller share.
   const sup = with_({ situation: "supporting" });
   eq("supporting others: 60% of the usual share", sup.dreamMonthly, 675);
-  check("supporting others: Alfred is told", /deliberately smaller/.test(blockOf({ situation: "supporting" })));
+  check("supporting others: Richard is told", /deliberately smaller/.test(blockOf({ situation: "supporting" })));
 
   // A debt they mentioned, without it being the challenge.
-  check("a stated debt: Alfred weighs it before investing", /high-interest debt is paid first/.test(blockOf({ debt: "12000" })));
+  check("a stated debt: Richard weighs it before investing", /high-interest debt is paid first/.test(blockOf({ debt: "12000" })));
   check("no debt: no debt line", !/high-interest debt/.test(blockOf({ debt: "0" })));
   // No cushion yet.
   check("savings under a month of essentials: cushion first", /cushion comes before any money they could lose/.test(blockOf({ savings: "1000" })));

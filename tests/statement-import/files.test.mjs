@@ -146,7 +146,7 @@ section("wrapped and other formats");
 {
   const pdf = NOT_A_STATEMENT.pdf();
   const res = await read(pdf, "statement.pdf");
-  eq("a PDF goes to Alfred whole", [res.kind, res.mediaType, typeof res.data], ["doc", "application/pdf", "string"]);
+  eq("a PDF goes to Richard whole", [res.kind, res.mediaType, typeof res.data], ["doc", "application/pdf", "string"]);
 }
 eq("a photo is recognised as one", impSniff(NOT_A_STATEMENT.jpeg()), "image");
 eq("so is a HEIC", impSniff(NOT_A_STATEMENT.heic()), "image");

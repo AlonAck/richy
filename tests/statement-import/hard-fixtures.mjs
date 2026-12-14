@@ -242,7 +242,7 @@ export const HARD = {
 };
 
 // ---------------------------------------------------------------------------
-// Three months of a Leumi current account: long enough that Alfred reads it in
+// Three months of a Leumi current account: long enough that Richard reads it in
 // several blocks at once, so each block has to read the file the same way as
 // the others. One signed amount column (minus is out), newest first, a running
 // balance, and the everyday mix. Generated from a fixed seed, so the file and

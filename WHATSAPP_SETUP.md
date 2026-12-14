@@ -3,7 +3,7 @@
 This feature was removed entirely (not just fixed), per Alon's decision. It
 was flagged as a launch blocker on two grounds: account deletion never erased
 the `whatsappPhones/{phone} -> uid` mapping in Firestore, and the feature sent
-Alfred Watch data to Meta without disclosing that in `privacy.html` or
+Richard Watch data to Meta without disclosing that in `privacy.html` or
 `terms.html`.
 
 What changed:
@@ -11,7 +11,7 @@ What changed:
   the client-side API helpers (`whatsappFetch`, `onLinkWhatsapp`,
   `onUnlinkWhatsapp`, `refreshWhatsapp`), the daily-alert `useEffect`, and every
   translation string across all four languages (en/he/ar/ru), including the
-  two places Alfred's own system prompt described the feature to himself.
+  two places Richard's own system prompt described the feature to himself.
 - `api/whatsapp.js`: left in place but gutted to an inert stub returning
   `410 Gone` — could not delete the file outright this session (no git/shell
   access to this machine). **Delete this file for real next time git access

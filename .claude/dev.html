@@ -237,7 +237,7 @@ fetchSource(1).then(function(src){
       // Mirrors the App: within its own month the saved analysis is ALWAYS handed
       // back (it survives tx changes) and analysisStale flags that the numbers
       // moved on since it ran - but a record stamped with an earlier month has
-      // expired, so it is withheld entirely and Alfred re-reads from scratch.
+      // expired, so it is withheld entirely and Richard re-reads from scratch.
       var fresh = (ma && ma.ym === curMonth()) ? ma : null;
       var cached = fresh ? fresh.data : null;
       var stale = !!(fresh && fresh.sig !== sig());
@@ -348,14 +348,14 @@ fetchSource(1).then(function(src){
     }
     el = React.createElement(ActivityHarness);
   } else if (view === "import" || view === "csvimport") {
-    // The statement import, with a stand-in for Alfred so it runs without
+    // The statement import, with a stand-in for Richard so it runs without
     // signing in. The stand-in reads the file with the app's own offline
     // reader (impLocalRecipe) and answers in exactly the shape the server
     // does, so every screen after it is the real code path. Drive it with a
     // real drop of a real File:
     //   __impDrop("bank")   a Hebrew bank export against mockTx
     //   __impDrop("card")   a card statement with a refund and a foreign line
-    //   __impDrop("pdf")    a (fake) PDF - the stand-in answers like Alfred would
+    //   __impDrop("pdf")    a (fake) PDF - the stand-in answers like Richard would
     //   __impDrop("bank2")  the same account's next weeks, overlapping "bank"
     //   __impDrop("upside") a card statement the stand-in reads upside down
     //   __impDrop("bank+card") several files at once; on the review screen the
@@ -721,7 +721,7 @@ fetchSource(1).then(function(src){
       var _k = React.useState(0); var k = _k[0]; var setK = _k[1];
       var _done = React.useState([]); var done = _done[0]; var setDone = _done[1];
       var copy = "This text is fading in word by word. The fade mode creates a smooth and elegant text reveal. You can customize the fadeDuration but also the segmentDelay to control the speed of the animation.";
-      // Alfred's answers carry markdown, which ResponseStream would flatten, so
+      // Richard's answers carry markdown, which ResponseStream would flatten, so
       // they reveal through TypeReveal's block fade instead. Same feel, structure intact.
       var mdCopy = "**The short version**\nYour savings rate is 12%, which is thin for what you earn.\n- Dining ran $610 this month\n- Subscriptions add another $84 on top\nTrim either one and you clear 20% without touching the rest of your life.";
       // Recreated per replay so the stream identity changes and remounts cleanly.

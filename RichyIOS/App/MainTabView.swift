@@ -42,8 +42,8 @@ struct MainTabView: View {
                 .tabItem { Label("Budgets", systemImage: "chart.bar.doc.horizontal") }
             GoalsView()
                 .tabItem { Label("Goals", systemImage: "target") }
-            AlfredChatView(user: user)
-                .tabItem { Label("Alfred", systemImage: "bubble.left.and.text.bubble.right") }
+            RichardChatView(user: user)
+                .tabItem { Label("Richard", systemImage: "bubble.left.and.text.bubble.right") }
         }
         // The bar is glass from iOS 26 on with nothing asked of us; this lets
         // it shrink out of the way while a ledger scrolls, and gives the
