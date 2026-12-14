@@ -1,5 +1,5 @@
 // How a statement is read once it is rows: money and dates in every form
-// banks write them, a reading from Alfred applied to every row, the checks
+// banks write them, a reading from Richard applied to every row, the checks
 // that catch a wrong one, the repairs, the offline reader, and what is and is
 // not sent to the server.
 //
@@ -131,7 +131,7 @@ section("a wrong reading is caught");
   check("a value date taken for the purchase date is put right", res.ok && res.lines.some((l) => l.date === "2026-09-13"), res);
 }
 {
-  // A reading with nothing the proof lines can explain goes back to Alfred
+  // A reading with nothing the proof lines can explain goes back to Richard
   // with a plain account of what failed.
   const sheets = sheetsOf("LEUMI");
   const bad = JSON.parse(JSON.stringify(ANSWERS.LEUMI));
@@ -152,12 +152,12 @@ section("a wrong reading is caught");
 section("the offline reader");
 for (const name of ["LEUMI", "ISRACARD", "MAX", "ENGLISH", "US_MDY", "CAL_REFUND", "TRAILING_MINUS"]) {
   const res = impLocalRecipe(sheetsOf(name), TODAY);
-  if (!check(name + " reads without Alfred", !!res && res.ok)) continue;
+  if (!check(name + " reads without Richard", !!res && res.ok)) continue;
   expectLines("offline " + name, res.lines, EXPECT[name]);
 }
 check("a file with no titles is refused offline rather than guessed", impLocalRecipe(sheetsOf("HEADERLESS"), TODAY) === null);
 
-section("what Alfred is sent");
+section("what Richard is sent");
 {
   const leumi = impSample(sheetsOf("LEUMI"));
   check("the account number above the table is masked", leumi.indexOf("67890") < 0 && leumi.indexOf("12-345-#####") >= 0, leumi);
@@ -216,7 +216,7 @@ section("the hard seven");
   }
 }
 {
-  // Alfred calls the unsigned statement a plain signed one: every line would
+  // Richard calls the unsigned statement a plain signed one: every line would
   // read as money out. The running balance puts every line right but the
   // first, which his own proof line then settles.
   const sheets = [{ name: "S", rows: impParseDelimited(HARD.UNSIGNED_LEUMI.text) }];
@@ -254,7 +254,7 @@ section("the hard seven");
 
 section("repeated sections");
 {
-  // One title row per card, the same titles each time. Alfred described the
+  // One title row per card, the same titles each time. Richard described the
   // first; the second is read the same way.
   const text = [
     "כרטיס 1111", "תאריך עסקה,שם בית העסק,סכום חיוב", "01/09/2026,ארומה,32.00", "02/09/2026,פז,250.00",

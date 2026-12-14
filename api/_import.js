@@ -495,7 +495,7 @@ function answer(r, ok) {
 }
 
 function unavailable() {
-  return { status: 502, body: { error: { type: "import_unavailable", message: "Alfred couldn't read the file just now. Try again in a moment." } } };
+  return { status: 502, body: { error: { type: "import_unavailable", message: "Richard couldn't read the file just now. Try again in a moment." } } };
 }
 function bad(message) {
   return { status: 400, body: { error: { type: "invalid_request", message: message } } };

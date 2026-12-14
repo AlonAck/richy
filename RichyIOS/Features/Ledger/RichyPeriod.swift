@@ -4,7 +4,7 @@ import Foundation
 /// mean the same days by "September" or "last week". One selection is shared
 /// by every tab (`LedgerStore.period`): the Dashboard, Activity and Budgets
 /// all read the same window, so changing it moves every money-in / money-out
-/// number together. Balance, Alfred and goals stay on today on purpose.
+/// number together. Balance, Richard and goals stay on today on purpose.
 enum PeriodUnit: String, CaseIterable, Identifiable, Sendable {
     case week, month, quarter, year, all, custom
 

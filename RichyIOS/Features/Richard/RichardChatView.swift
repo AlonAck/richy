@@ -1,17 +1,17 @@
 ﻿import SwiftUI
 import UIKit
 
-/// Alfred's chat. Your messages are bubbles on the right; Alfred's answers
+/// Richard's chat. Your messages are bubbles on the right; Richard's answers
 /// are plain text on the left, the way an assistant reads best. The AI
 /// disclosure is the first thing in the conversation and stays under the
 /// composer; every reply can be reported from its context menu.
-struct AlfredChatView: View {
+struct RichardChatView: View {
     let user: AuthUser
 
     @Environment(LedgerStore.self) private var store
     @Environment(\.services) private var services
     @Environment(\.openURL) private var openURL
-    @State private var model: AlfredChatViewModel?
+    @State private var model: RichardChatViewModel?
     @FocusState private var composerFocused: Bool
 
     var body: some View {
@@ -24,7 +24,7 @@ struct AlfredChatView: View {
                     LoadingView()
                 }
             }
-            .navigationTitle("Alfred")
+            .navigationTitle("Richard")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -41,8 +41,8 @@ struct AlfredChatView: View {
                     let chat = services.chat
                     let store = self.store
                     let user = self.user
-                    model = AlfredChatViewModel(chat: chat) {
-                        AlfredPrompt.system(store: store, user: user)
+                    model = RichardChatViewModel(chat: chat) {
+                        RichardPrompt.system(store: store, user: user)
                     }
                 }
             }
@@ -50,7 +50,7 @@ struct AlfredChatView: View {
     }
 
     @ViewBuilder
-    private func conversation(_ model: AlfredChatViewModel) -> some View {
+    private func conversation(_ model: RichardChatViewModel) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: Spacing.md) {
@@ -70,10 +70,10 @@ struct AlfredChatView: View {
 
                     if model.isReplying {
                         HStack(spacing: Spacing.sm) {
-                            AlfredAvatar()
+                            RichardAvatar()
                             ProgressView()
                                 .tint(RichyColor.accent)
-                            Text("Alfred is reading your numbers")
+                            Text("Richard is reading your numbers")
                                 .font(RichyFont.ui(RichyFont.Size.footnote))
                                 .foregroundStyle(RichyColor.ink3)
                         }
@@ -117,10 +117,10 @@ struct AlfredChatView: View {
         }
     }
 
-    private func opening(_ model: AlfredChatViewModel) -> some View {
+    private func opening(_ model: RichardChatViewModel) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(alignment: .top, spacing: Spacing.sm) {
-                AlfredAvatar()
+                RichardAvatar()
                 Text("Hi \(firstName). I have your numbers in front of me. What are we looking at?")
                     .font(RichyFont.ui(RichyFont.Size.body))
                     .foregroundStyle(RichyColor.ink)
@@ -132,12 +132,12 @@ struct AlfredChatView: View {
     }
 
     @ViewBuilder
-    private func bubble(_ entry: AlfredChatViewModel.Entry, model: AlfredChatViewModel) -> some View {
-        if entry.isAlfred {
+    private func bubble(_ entry: RichardChatViewModel.Entry, model: RichardChatViewModel) -> some View {
+        if entry.isRichard {
             HStack(alignment: .top, spacing: Spacing.sm) {
-                AlfredAvatar()
+                RichardAvatar()
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(AlfredText.attributed(entry.text))
+                    Text(RichardText.attributed(entry.text))
                         .font(RichyFont.ui(RichyFont.Size.body))
                         .foregroundStyle(RichyColor.ink)
                         .textSelection(.enabled)
@@ -157,7 +157,7 @@ struct AlfredChatView: View {
                 }
                 Button(role: .destructive) {
                     model.report(entry)
-                    if let url = AlfredText.reportMail(for: entry.text) {
+                    if let url = RichardText.reportMail(for: entry.text) {
                         openURL(url)
                     }
                 } label: {
@@ -179,7 +179,7 @@ struct AlfredChatView: View {
     }
 
     /// The composer floats on glass, over the conversation rather than on a
-    /// bar welded beneath it: the last thing Alfred said keeps moving under
+    /// bar welded beneath it: the last thing Richard said keeps moving under
     /// it as you scroll, and the panel picks that up.
     ///
     /// It is one piece of glass, not three. The field and the send button sit
@@ -187,11 +187,11 @@ struct AlfredChatView: View {
     /// them would leave each one reading a different backdrop. The AI notice
     /// rides inside the same panel so it stays legible over whatever happens
     /// to be scrolling past.
-    private func composer(_ model: AlfredChatViewModel) -> some View {
+    private func composer(_ model: RichardChatViewModel) -> some View {
         @Bindable var model = model
         return VStack(spacing: Spacing.sm) {
             HStack(alignment: .bottom, spacing: Spacing.sm) {
-                TextField("Ask Alfred", text: $model.draft, axis: .vertical)
+                TextField("Ask Richard", text: $model.draft, axis: .vertical)
                     .lineLimit(1...5)
                     .font(RichyFont.ui(RichyFont.Size.body))
                     .foregroundStyle(RichyColor.ink)
@@ -215,7 +215,7 @@ struct AlfredChatView: View {
                 .disabled(!model.canSend)
                 .accessibilityLabel("Send")
             }
-            Text("Alfred is an AI. Replies can be wrong and are not investment advice.")
+            Text("Richard is an AI. Replies can be wrong and are not investment advice.")
                 .font(RichyFont.ui(RichyFont.Size.caption))
                 .foregroundStyle(RichyColor.ink3)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -236,8 +236,8 @@ struct AlfredChatView: View {
     }
 }
 
-/// Alfred's mark in the conversation: the logo tile at row scale.
-struct AlfredAvatar: View {
+/// Richard's mark in the conversation: the logo tile at row scale.
+struct RichardAvatar: View {
     var body: some View {
         Text("R")
             .font(RichyFont.display(15))
@@ -279,9 +279,9 @@ struct FlowChips: View {
     }
 }
 
-/// Alfred's lightly structured text, as the web renders it: **bold**
+/// Richard's lightly structured text, as the web renders it: **bold**
 /// inline and "- " bullets on their own lines.
-enum AlfredText {
+enum RichardText {
     static func attributed(_ text: String) -> AttributedString {
         let bulleted = text
             .split(separator: "\n", omittingEmptySubsequences: false)
@@ -307,15 +307,15 @@ enum AlfredText {
         components.scheme = "mailto"
         components.path = "richysupport@gmail.com"
         components.queryItems = [
-            URLQueryItem(name: "subject", value: "Reporting a Alfred reply"),
-            URLQueryItem(name: "body", value: "I want to report this reply from Alfred in the iOS app:\n\n" + reply + "\n\nWhat was wrong with it:\n")
+            URLQueryItem(name: "subject", value: "Reporting a Richard reply"),
+            URLQueryItem(name: "body", value: "I want to report this reply from Richard in the iOS app:\n\n" + reply + "\n\nWhat was wrong with it:\n")
         ]
         return components.url
     }
 }
 
-#Preview("Alfred") {
-    AlfredChatView(user: MockAuthService.demoUser)
+#Preview("Richard") {
+    RichardChatView(user: MockAuthService.demoUser)
         .environment(LedgerStore.preview())
         .environment(\.services, .mock())
 }

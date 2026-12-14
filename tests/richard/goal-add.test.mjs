@@ -1,13 +1,13 @@
-// Alfred never confirms a goal contribution that will not happen.
+// Richard never confirms a goal contribution that will not happen.
 //
-// ROADMAP P1 (found 6 Sep): `goalAdd` was the one Alfred action whose
+// ROADMAP P1 (found 6 Sep): `goalAdd` was the one Richard action whose
 // validator checked only the amount and the length of the name - every
-// neighbour checks the thing it touches exists. So a goal Alfred misnamed,
+// neighbour checks the thing it touches exists. So a goal Richard misnamed,
 // or one that follows a savings pot (whose progress never reads `saved`),
 // got a confirm card - "Add 200 to Emergency Fund" - and then nothing
 // happened. These tests run the shipped validateAction on the three cases.
 //
-//   node tests/alfred/goal-add.test.mjs
+//   node tests/richard/goal-add.test.mjs
 import { section, check, eq, done } from "../statement-import/harness.mjs";
 import { SRC } from "../statement-import/extract.mjs";
 import { pullApp } from "../motivation/extract.mjs";
@@ -57,7 +57,7 @@ section("the rule matches the one the app shows progress by");
   eq("goalNamed finds nothing for an empty name", goalNamed(ctx.goals, "  "), null);
 }
 
-section("Alfred is told, and the apply step agrees");
+section("Richard is told, and the apply step agrees");
 {
   check("the Advisor's goal lines say which goals follow an account",
     /var follows = goalLinkedTo\(g, props\.savings, props\.businesses, props\.investing\);/.test(SRC));
@@ -69,4 +69,4 @@ section("Alfred is told, and the apply step agrees");
     /var validationCtx = \{[^}]*businesses: props\.businesses, investing: props\.investing/.test(SRC));
 }
 
-done("Alfred goal contributions");
+done("Richard goal contributions");

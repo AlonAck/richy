@@ -1,13 +1,13 @@
-// Alfred sees the user's debts.
+// Richard sees the user's debts.
 //
-// Until 28 Sep 2026 no Alfred prompt carried the Debts screen: the Advisor's
+// Until 28 Sep 2026 no Richard prompt carried the Debts screen: the Advisor's
 // only "debts" were IOU notes between friends. Someone whose main goal is
 // paying off debt got advice that never mentioned their card at 18%. These
 // tests run the shipped debtsBlock / debtsLine on real-shaped debts, check
 // that every money-advice surface still includes them, and that the server
 // guardrail draws the credit line (pay debts down: yes; pick a loan: no).
 //
-//   node tests/alfred/debts.test.mjs
+//   node tests/richard/debts.test.mjs
 import { createRequire } from "module";
 import { section, check, eq, done } from "../statement-import/harness.mjs";
 import { SRC } from "../statement-import/extract.mjs";
@@ -132,4 +132,4 @@ section("the server guardrail draws the credit line");
   check("the investment line is unchanged", g.includes("must never give an opinion on the advisability of buying, selling, or holding any specific security"));
 }
 
-done("Alfred sees debts");
+done("Richard sees debts");

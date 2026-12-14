@@ -32,7 +32,7 @@ service cloud.firestore {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
 
-      // Alfred's chat archive, one document per saved session, keyed by the
+      // Richard's chat archive, one document per saved session, keyed by the
       // session id. The second unbounded array to leave the parent document
       // (FIRESTORE_SPLIT.md): every new message used to rewrite the whole
       // archive, and a long-lived account pushed the 1 MiB document ceiling.
