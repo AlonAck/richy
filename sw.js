@@ -77,6 +77,9 @@ self.addEventListener("fetch", function (event) {
   // Everything the shell needs is same-origin now (the CDN script tags are gone),
   // so cross-origin requests are all live data and are left entirely alone.
   if (sameOrigin && url.pathname.indexOf("/api/") === 0) return;
+  // The game at /tehom/ is a separate page. Handled below, its HTML would be
+  // saved as Richy's offline shell.
+  if (sameOrigin && /^\/tehom(\/|$)/.test(url.pathname)) return;
   if (!sameOrigin) return;
 
   // Navigations: network-first so a new deploy shows immediately; fall back to

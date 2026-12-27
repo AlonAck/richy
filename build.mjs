@@ -7,7 +7,7 @@
 // imports, unwrap the default export, JSX -> React.createElement), so the
 // production bundle behaves identically to what the dev harness runs - just
 // compiled once at deploy time instead of on every visitor's phone.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync, readdirSync } from "fs";
 import { transformSync } from "@babel/core";
 import presetReact from "@babel/preset-react";
 
@@ -102,6 +102,9 @@ for (const appearance of ["light", "dark"]) {
     if (/\.svg$/i.test(f)) copyFileSync(dir + "/" + f, "public/" + dir + "/" + f);
   }
 }
+
+// The multiplayer game at /tehom/ (game/README.md). Plain files, nothing to compile.
+cpSync("game/web", "public/tehom", { recursive: true });
 
 // ---- 3. Vendor the browser runtime ------------------------------------------
 // React and Firebase used to be <script src="https://unpkg.com/..."> tags.

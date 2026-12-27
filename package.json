@@ -6,10 +6,13 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/statement-import/files.test.mjs && node tests/statement-import/reading.test.mjs && node tests/statement-import/pipeline.test.mjs && node tests/statement-import/review.test.mjs && node tests/statement-import/balance.test.mjs && node tests/statement-import/server.test.mjs && node tests/money-profile/profile.test.mjs && node tests/motivation/cushion.test.mjs && node tests/motivation/green-debt.test.mjs && node tests/alfred/debts.test.mjs && node tests/alfred/goal-add.test.mjs",
+    "test": "node tests/statement-import/files.test.mjs && node tests/statement-import/reading.test.mjs && node tests/statement-import/pipeline.test.mjs && node tests/statement-import/review.test.mjs && node tests/statement-import/balance.test.mjs && node tests/statement-import/server.test.mjs && node tests/money-profile/profile.test.mjs && node tests/motivation/cushion.test.mjs && node tests/motivation/green-debt.test.mjs && node tests/alfred/debts.test.mjs && node tests/alfred/goal-add.test.mjs && npm run test:game",
+    "test:game": "node --test \"tests/game/*.test.mjs\"",
+    "game": "node game/dev-server.mjs",
     "test:import:live": "node tests/statement-import/live.mjs --sort --hard"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "firebase": "10.12.2",
     "firebase-admin": "^13.0.0",
     "react": "18.3.1",

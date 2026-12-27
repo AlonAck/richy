@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תהום: מי צולל הכי עמוק</title>
+<meta name="description" content="משחק צלילה לכמה חברים. ככל שפחות אנשים היו חושבים על התשובה, צוללים עמוק יותר.">
+<meta name="theme-color" content="#8fd9ee">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="תהום: מי צולל הכי עמוק">
+<meta property="og:description" content="משחק צלילה לכמה חברים. ככל שפחות אנשים היו חושבים על התשובה, צוללים עמוק יותר.">
+<meta property="og:image" content="https://richy-mgkl.vercel.app/tehom/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/tehom/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/tehom/icon.png">
+<link rel="preload" href="/tehom/fonts/handjet-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/tehom/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tehom/style.css">
+<script type="module" src="/tehom/app.js"></script>
+</head>
+<body data-screen="loading">
+
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<header id="bar">
+  <span id="bar-room"></span>
+  <span id="bar-round"></span>
+  <button id="mute" class="icon" type="button" aria-label="צליל"><svg viewBox="0 0 12 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4z"/><path class="waves" d="M7 3h1v4H7zM9 1h1v1H9zM10 2h1v6h-1zM9 8h1v1H9z"/><path class="cross" d="M7 3h1v1H7zM8 4h1v2H8zM7 6h1v1H7zM9 3h1v1H9zM9 6h1v1H9z"/></svg></button>
+  <button id="exit" class="icon" type="button">יציאה</button>
+</header>
+
+<main>
+  <section data-for="loading"><p class="wait">רגע…</p></section>
+
+  <section data-for="home">
+    <h1>תהום</h1>
+    <p class="pitch">שאלה אחת, תשובה אחת לכל אחד. ככל שפחות אנשים היו חושבים עליה, צוללים עמוק יותר.</p>
+    <div class="slab">
+      <label for="name">השם שלך</label>
+      <input id="name" type="text" maxlength="14" autocomplete="nickname" enterkeyhint="done">
+
+      <div id="resume" hidden>
+        <button id="resume-go" class="go" type="button"></button>
+        <p class="or"><span>או כצולל חדש</span></p>
+      </div>
+      <form id="join">
+        <label for="code">קוד חדר</label>
+        <div class="pair">
+          <input id="code" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="5 ספרות" enterkeyhint="go">
+          <button class="go" type="submit">כניסה לחדר</button>
+        </div>
+      </form>
+      <p class="or"><span>או</span></p>
+      <button id="create" class="plain" type="button">פתיחת חדר חדש</button>
+    </div>
+  </section>
+
+  <section data-for="lobby">
+    <div class="slab invite">
+      <h2>קוד החדר</h2>
+      <p id="lobby-code"></p>
+      <div class="pair">
+        <a id="whatsapp" class="go" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+        <button id="copy" class="plain" type="button">העתקת הקישור</button>
+      </div>
+    </div>
+    <div class="slab">
+      <h2 id="crew-title"></h2>
+      <ul id="lobby-crew"></ul>
+      <div id="settings">
+        <fieldset id="set-rounds"><legend>כמה שאלות</legend></fieldset>
+        <fieldset id="set-seconds"><legend>שניות לכל שאלה</legend></fieldset>
+      </div>
+      <p id="settings-text"></p>
+      <button id="start" class="go big" type="button">צוללים!</button>
+      <p id="lobby-hint"></p>
+    </div>
+    <details class="slab">
+      <summary>איך נקבע כמה זה נדיר?</summary>
+      <p>כל תשובה מקבלת דרגה לפי כמה אנשים היו עונים אותה. ככל שהיא נדירה יותר, יורדים יותר מטרים:</p>
+      <ul id="tiers"></ul>
+      <p>״מלכודת״ היא תשובה שמרגישה מקורית, אבל הרבה אנשים חושבים עליה.</p>
+      <p>לאותה תשובה יש תמיד אותה דרגה: לכל השחקנים, בכל חדר ובכל יום.</p>
+    </details>
+  </section>
+
+  <section data-for="question">
+    <div id="card">
+      <p id="lead"></p>
+      <h2 id="question"></h2>
+      <div id="timer"><i id="timer-fill"></i><b id="timer-text"></b></div>
+    </div>
+    <form id="answer">
+      <input id="text" type="text" maxlength="40" aria-label="התשובה שלי" placeholder="התשובה שלי" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+      <button class="go" type="submit">שליחה</button>
+    </form>
+    <div id="mine" role="status"></div>
+    <ul id="rejected"></ul>
+    <button id="pass" class="link" type="button">דילוג על השאלה</button>
+  </section>
+
+  <section data-for="reveal">
+    <h2 id="reveal-question"></h2>
+    <ol id="results"></ol>
+    <button id="next" class="go" type="button"></button>
+  </section>
+
+  <section data-for="final">
+    <div class="slab">
+      <p id="winner-label"></p>
+      <h2 id="winner"></h2>
+      <ol id="ranks"></ol>
+      <div class="pair">
+        <button id="again" class="go" type="button">משחק נוסף</button>
+        <button id="share" class="plain" type="button">שיתוף התוצאה</button>
+      </div>
+      <p id="final-hint"></p>
+    </div>
+    <div class="slab">
+      <h2>כל התשובות</h2>
+      <div id="recap"></div>
+    </div>
+  </section>
+</main>
+
+<ul id="crew" aria-label="מי כבר סיים"></ul>
+<div id="rail" aria-hidden="true"></div>
+<p id="depth" aria-hidden="true"><b></b><span></span></p>
+<p id="toast" role="alert" hidden></p>
+<p id="offline" role="status" hidden>אין חיבור. מנסים שוב…</p>
+
+<dialog id="leave">
+  <p>לצאת מהחדר?</p>
+  <div class="pair">
+    <button id="leave-yes" class="go" type="button">יציאה</button>
+    <button id="leave-no" class="plain" type="button">חזרה למשחק</button>
+  </div>
+</dialog>
+
+<noscript><p class="wait">המשחק צריך JavaScript כדי לעבוד.</p></noscript>
+</body>
+</html>
