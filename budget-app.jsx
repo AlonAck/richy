@@ -17625,23 +17625,31 @@ var IMPORT_CAT_KEYWORDS = {
   // the 50/30/20 read only works if the two are told apart. An account from
   // before Restaurants existed has no such category: keywordCatIn() folds those
   // matches back into Food so nothing it imported or suggested goes missing.
-  Food: ["grocer*", "snack*", "food", "supermarket*", "deli", "bakery", "bakeries",
+  Food: ["grocery shopping", "food shopping", "milk", "bread", "vegetables", "fruit",
+    "סופר", "סופרמרקט", "קניות בסופר", "קניות לבית", "קניות אוכל", "מכולת", "מינימרקט", "ירקות", "פירות", "ירקן", "קצב", "קצביה", "אטליז", "חלב", "מצרכים",
+    "grocer*", "snack*", "food", "supermarket*", "deli", "bakery", "bakeries",
     "carrefour", "shufersal", "rami levy", "victory", "osher ad",
     "שופרסל", "רמי לוי", "יוחננוף", "ויקטורי", "אושר עד", "טיב טעם", "חצי חינם", "יינות ביתן", "קרפור", "מגה בעיר", "סופר יודה", "פרשמרקט", "מחסני השוק", "קשת טעמים", "am pm"],
-  Restaurants: ["restaurant*", "cafe", "coffee", "tea", "lunch", "dinner", "breakfast", "brunch", "takeout", "takeaway", "bistro", "diner", "sushi", "starbuck*", "mcdonald*", "uber eats", "doordash", "grubhub", "pizza*", "burger*", "kfc", "subway", "chipotle", "wolt", "10bis", "cibus", "aroma",
+  Restaurants: ["ארוחת בוקר", "ארוחת צהריים", "ארוחת ערב", "המבורגר", "בורגר", "חומוס", "שניצל", "בית קפה", "גלידה", "גלידריה", "משלוח אוכל",
+    "restaurant*", "cafe", "coffee", "tea", "lunch", "dinner", "breakfast", "brunch", "takeout", "takeaway", "bistro", "diner", "sushi", "starbuck*", "mcdonald*", "uber eats", "doordash", "grubhub", "pizza*", "burger*", "kfc", "subway", "chipotle", "wolt", "10bis", "cibus", "aroma",
     "ארומה", "קפה", "גרג", "לנדוור", "רולדין", "מקדונלדס", "בורגר קינג", "בורגראנץ", "דומינוס", "פיצה", "וולט", "תן ביס", "סיבוס", "מסעדה", "מסעדת", "מאפיה", "מאפיית", "קונדיטוריה", "פלאפל", "שווארמה", "סושי"],
-  Transport: ["uber", "lyft", "bolt", "grab", "ola", "cab", "gas", "gas station", "fuel", "shell", "chevron", "exxon", "transit", "metro", "train", "parking", "taxi", "bus", "toll", "petrol", "diesel", "gett", "yango", "moovit", "pango", "cellopark",
+  Transport: ["אוטובוס", "מוניות", "רכבת קלה", "תדלוק", "בנזין", "סולר", "טסט", "ביטוח רכב", "תיקון רכב", "רכב", "car", "car insurance", "car repair",
+    "uber", "lyft", "bolt", "grab", "ola", "cab", "gas", "gas station", "fuel", "shell", "chevron", "exxon", "transit", "metro", "train", "parking", "taxi", "bus", "toll", "petrol", "diesel", "gett", "yango", "moovit", "pango", "cellopark",
     "פז", "דלק", "סונול", "דור אלון", "תחנת דלק", "רב קו", "רכבת", "רכבת ישראל", "אגד", "מטרופולין", "קווים", "אפיקים", "סופרבוס", "פנגו", "סלופארק", "חניון", "חניה", "חנייה", "גט טקסי", "מונית", "כביש 6", "דרך ארץ", "מוביט", "מוסך"],
-  Housing: ["rent", "mortgage", "landlord", "hoa", "property", "electric*", "water bill", "internet", "comcast", "verizon", "utility", "utilities", "power co", "heating", "gas bill",
+  Housing: ["שכירות", "דמי שכירות", "אינטרנט", "חשבון מים", "חשבון חשמל", "חשבון גז", "שרברב", "אינסטלטור", "electricity bill", "phone bill", "plumber",
+    "rent", "mortgage", "landlord", "hoa", "property", "electric*", "water bill", "internet", "comcast", "verizon", "utility", "utilities", "power co", "heating", "gas bill",
     "חברת החשמל", "חברת חשמל", "חשמל", "ארנונה", "עיריית", "עירייה", "תאגיד מים", "מי אביבים", "מי שבע", "הגיחון", "מיתב", "מים", "בזק", "הוט", "סלקום", "פרטנר", "פלאפון", "גולן טלקום", "רמי לוי תקשורת", "שכר דירה", "ועד בית", "סופרגז", "אמישראגז", "פזגז", "משכנתא", "ביטוח דירה"],
-  Health: ["pharmac*", "cvs", "walgreen*", "doctor", "clinic", "hospital", "dental", "gym", "fitness", "medical", "chemist", "drug", "drugstore",
+  Health: ["תרופה", "תרופות", "רופא שיניים", "רופאה", "חדר כושר", "מכון כושר", "פיזיותרפיה", "פסיכולוג", "פסיכולוגית", "משקפיים", "medicine", "dentist", "therapist", "vitamins",
+    "pharmac*", "cvs", "walgreen*", "doctor", "clinic", "hospital", "dental", "gym", "fitness", "medical", "chemist", "drug", "drugstore",
     "super pharm", "holmes place",
     "סופר פארם", "גוד פארם", "ניו פארם", "בית מרקחת", "מכבי", "כללית", "מאוחדת", "לאומית", "הולמס פלייס", "גו אקטיב", "קאנטרי", "רופא", "מרפאה", "מרפאת", "אופטיקה", "שיניים"],
-  Entertainment: ["netflix", "spotify", "hulu", "disney", "cinema*", "movie*", "steam", "game", "concert*", "theater", "theatre", "hbo", "youtube", "playstation", "xbox", "prime video", "cinema city", "yes planet", "eventim",
+  Entertainment: ["סרט", "סרטים", "קולנוע", "הופעה", "הצגה", "משחק", "משחקים", "מוזיאון", "באולינג", "museum", "bowling",
+    "netflix", "spotify", "hulu", "disney", "cinema*", "movie*", "steam", "game", "concert*", "theater", "theatre", "hbo", "youtube", "playstation", "xbox", "prime video", "cinema city", "yes planet", "eventim",
     "נטפליקס", "ספוטיפיי", "סינמה סיטי", "יס פלאנט", "רב חן", "תיאטרון", "הבימה", "הקאמרי", "זאפה", "דיסני"],
-  Shopping: ["amazon", "walmart", "target", "mall", "clothing", "nike", "adidas", "apple com", "ikea", "ebay", "etsy", "best buy", "aliexpress", "shein", "temu", "asos", "zara", "h&m", "mango", "ksp", "ivory", "terminal x",
+  Shopping: ["בגדים", "ביגוד", "נעליים", "נעלי", "חולצה", "מכנסיים", "שמלה", "מתנה", "מתנות", "רהיטים", "ספרים", "clothes", "shoes", "shirt", "jeans", "dress", "gift*", "furniture",
+    "amazon", "walmart", "target", "mall", "clothing", "nike", "adidas", "apple com", "ikea", "ebay", "etsy", "best buy", "aliexpress", "shein", "temu", "asos", "zara", "h&m", "mango", "ksp", "ivory", "terminal x",
     "זארה", "קסטרו", "פוקס", "תמנון", "רנואר", "גולף", "איקאה", "עלי אקספרס", "אמזון", "באג", "אייבורי", "מחסני חשמל", "טרמינל איקס", "הום סנטר", "טויס אר אס", "סטימצקי", "צומת ספרים", "שילב", "אדידס", "נייקי", "מנגו"],
-  Travel: ["airline*", "flight*", "hotel*", "airbnb", "booking", "expedia", "delta", "marriott", "hilton", "agoda", "el al", "issta",
+  Travel: ["טיסה", "טיסות", "airline*", "flight*", "hotel*", "airbnb", "booking", "expedia", "delta", "marriott", "hilton", "agoda", "el al", "issta",
     "אל על", "ישראייר", "ארקיע", "מלון", "מלונות", "בוקינג", "איסתא"],
   Investments: ["vanguard", "fidelity", "schwab", "robinhood", "coinbase", "brokerage", "invest*"],
   Salary: ["payroll", "salary", "direct deposit", "paycheck", "wages", "משכורת"]
@@ -17682,7 +17690,9 @@ function catHasKeyword(text, kw) {
 // Match a label/description against the built-in keyword map. Returns the
 // category NAME (e.g. "Food") or "" when nothing fits - no "Other" fallback,
 // so callers can decide whether an empty result is worth showing.
-function keywordCatName(desc) {
+function keywordCatName(desc) { return keywordCatHit(desc).name; }
+// The same match, with the length of the keyword that won it.
+function keywordCatHit(desc) {
   var d = catMatchText(desc);
   var best = "", bestLen = 0;
   for (var name in IMPORT_CAT_KEYWORDS) {
@@ -17691,7 +17701,7 @@ function keywordCatName(desc) {
       if (kws[i].length > bestLen && catHasKeyword(d, kws[i])) { best = name; bestLen = kws[i].length; }
     }
   }
-  return best;
+  return { name: best, len: bestLen };
 }
 
 // keywordCatName, but only ever a category this account actually has: an
@@ -17731,15 +17741,48 @@ function topKey(tally) {
   return best;
 }
 
-// Suggest the best-fitting category for a freshly typed label. Learns from the
-// user's OWN history first (which category they previously used for the same /
-// a similar label), then falls back to the popular keyword map. Returns a catId
-// or "" when there's nothing confident to suggest.
+// The category whose own NAME is in the label ("dog food" with a category
+// called Dog), or whose name has the whole label in it ("vet" with "Pets & vet").
+// This is the only thing that can recognise a category the user made. Matches
+// the name as stored and as shown in the user's language. The tags that mirror
+// other screens (synced) and "Other" say nothing about a purchase.
+function catNamedIn(label, cats) {
+  var d = catMatchText(label), best = null, bestLen = 0;
+  if (d.trim().length < 2) return { cat: null, len: 0 };
+  (cats || []).forEach(function(c) {
+    if (!c || c.synced || !c.name || c.name === "Other") return;
+    [c.name, catDisplay(c)].forEach(function(n) {
+      var w = catMatchText(n).trim();
+      if (w.length < 2) return;
+      // "לכלב" is "for the dog": a short Hebrew name still counts behind one
+      // glued-on letter here, because the user chose this word themselves.
+      var glued = w.length === 3 && /^[א-ת]+$/.test(w) && new RegExp(" [והבכלמש]" + w + " ").test(d);
+      var len = glued || catHasKeyword(d, w) ? w.length : (d.trim().length >= 3 && !catIsNoise(d.trim()) && (" " + w + " ").indexOf(d) !== -1 ? d.trim().length : 0);
+      // A category the user made is more deliberate than any built-in one.
+      if (len && !DEFAULT_CAT_KEY[c.name]) len += 100;
+      if (len > bestLen) { best = c; bestLen = len; }
+    });
+  });
+  return { cat: best, len: bestLen };
+}
+
+// The best-fitting category for a label. In order: what the user filed this
+// exact label under last, what they filed labels sharing a word with it under,
+// a category named in it, the keyword map, and last a label that merely starts
+// with what has been typed so far ("starb"). Returns a catId, or "" when
+// nothing fits.
+//
+// The add sheet used to start every entry on the FIRST category and leave it
+// there unless a chip was tapped, so accounts hold rows filed under it that
+// nobody chose. A row there counts as evidence only if the user picked it
+// (catPicked); otherwise a name or keyword that says something else wins.
 function suggestCatId(label, txList, cats) {
   var q = (label || "").trim().toLowerCase();
   if (q.length < 2) return "";
   var list = txList || [];
-  var exact = {}, partial = {};
+  var firstId = (cats && cats[0] || {}).id;
+  var exact = null, weakExact = null;
+  var whole = {}, weakWhole = {}, prefix = {};
   // A shared CITY or a shared filler word says nothing about what a shop
   // sells, and one shared word was all a partial match needed - so "ארומה תל
   // אביב" was filed wherever "סופר פארם תל אביב" had been. Those words don't
@@ -17747,24 +17790,45 @@ function suggestCatId(label, txList, cats) {
   var qWords = catMatchText(q).trim().split(" ").filter(function(w) { return w.length >= 3 && !catIsNoise(w); });
   for (var i = 0; i < list.length; i++) {
     var t = list[i];
-    if (!t || !t.catId || t.opening || t.transfer) continue;
+    if (!t || !t.catId || t.opening || t.transfer || !catById(cats, t.catId)) continue;
     var tl = (t.label || "").trim().toLowerCase();
     if (!tl) continue;
-    if (tl === q) { exact[t.catId] = (exact[t.catId] || 0) + 1; continue; }
-    // A multi-word query found inside a label is strong evidence on its own; a
-    // single word has to land on a word boundary. Without that, "fee" matched
-    // "coffee" and a gym membership was learned as Food.
-    var hit = q.indexOf(" ") !== -1 ? tl.indexOf(q) !== -1 : (!catIsNoise(q) && labelHasWord(tl, q));
-    if (!hit) {
-      for (var w = 0; w < qWords.length; w++) { if (labelHasWord(tl, qWords[w])) { hit = true; break; } }
+    var weak = t.catId === firstId && !t.catPicked;
+    if (tl === q) {
+      // The latest one, not the most common: re-filing a label once is enough.
+      if (weak) { if (!weakExact || (t.date || "") >= (weakExact.date || "")) weakExact = t; }
+      else if (!exact || (t.date || "") >= (exact.date || "")) exact = t;
+      continue;
     }
-    if (hit) partial[t.catId] = (partial[t.catId] || 0) + 1;
+    var tw = catMatchText(tl);
+    var hit = qWords.some(function(w) { return tw.indexOf(" " + w + " ") !== -1; });
+    var tally = hit ? (weak ? weakWhole : whole) : null;
+    // A leading word boundary, always: without it "fee" matched "coffee" and a
+    // gym membership was learned as Food.
+    if (!tally && qWords.some(function(w) { return labelHasWord(tl, w); })) tally = prefix;
+    if (tally) tally[t.catId] = (tally[t.catId] || 0) + 1;
   }
-  var best = topKey(exact) || topKey(partial);
-  if (best && catById(cats, best)) return best;
-  var name = keywordCatIn(q, cats);
-  if (name) { var c = catByName(cats, name); if (c) return c.id; }
-  return "";
+  if (exact) return exact.catId;
+  var best = topKey(whole);
+  if (best) return catById(cats, best).id;
+  var named = catNamedIn(q, cats), kw = keywordCatHit(q);
+  var kc = kw.name ? catByName(cats, keywordCatIn(q, cats)) : null;
+  // The longer match is the more specific one, as inside the map itself.
+  if (named.cat && (!kc || named.len >= kw.len)) return named.cat.id;
+  if (kc) return kc.id;
+  if (weakExact) return weakExact.catId;
+  best = topKey(weakWhole) || topKey(prefix);
+  return best ? catById(cats, best).id : "";
+}
+
+// What a hand-typed entry is filed under until the user picks a category
+// themselves: the suggestion, or a neutral one - never simply the first in the
+// list, which quietly made Housing out of everything unrecognised.
+function autoCatId(label, isIncome, txList, cats) {
+  var sid = suggestCatId(label, txList, cats);
+  if (sid) return sid;
+  var c = (isIncome && catByName(cats, "Salary")) || catByName(cats, "Other") || cats[0];
+  return c ? c.id : "";
 }
 
 // Identity key for a transaction, used to skip rows already in the app and
@@ -21118,11 +21182,14 @@ function Activity(props) {
   var importOpen = props.importOpen != null ? props.importOpen : _imp[0];
   var setImportOpen = props.setImportOpen || _imp[1];
   var importPrimary = props.entryMethod === "import";
-  var blankForm = { type: "expense", amount: "", label: "", catId: (cats[0] || {}).id || "", date: new Date().toISOString().slice(0, 10), repeat: "none", pending: false, cur: mainSym, rate: 1, rateLoading: false, rateFallback: false, shared: false, owner: props.accountKey, savingsDest: "" };
+  var blankForm = { type: "expense", amount: "", label: "", catId: "", catPicked: false, date: new Date().toISOString().slice(0, 10), repeat: "none", pending: false, cur: mainSym, rate: 1, rateLoading: false, rateFallback: false, shared: false, owner: props.accountKey, savingsDest: "" };
   // shared=true means this goes to the household doc; shared=false stays in user doc
   // owner is the uid of who paid (only relevant on shared txs)
   var _f = useState(blankForm);
   var form = _f[0]; var setForm = _f[1];
+  // Follows the label as it is typed, until the user picks one themselves.
+  var suggestedCat = suggestCatId(form.label, props.tx, cats);
+  var formCatId = form.catPicked ? form.catId : (suggestedCat || autoCatId("", form.type === "income", props.tx, cats));
   // "More options" on the add sheet - date, repeat, pending, destination and
   // household sharing. Collapsed by default; forced open whenever any of them
   // is no longer at its default, so a value the user set can never be hidden
@@ -21225,7 +21292,7 @@ function Activity(props) {
       // category change: swept into "Food" with nineteen other rows, a card
       // bill would count every purchase on the card a second time. Turning one
       // into spending is a single-row edit, where it is plainly deliberate.
-      if (c && !structural && !isTransfer(t)) { patch.catId = c.id; patch.category = c.name; }
+      if (c && !structural && !isTransfer(t)) { patch.catId = c.id; patch.category = c.name; patch.catPicked = true; }
       if (bulkForm.type && !structural) patch.type = bulkForm.type;
       if (bulkForm.date) patch.date = bulkForm.date;
       return Object.assign({}, t, patch);
@@ -21233,6 +21300,9 @@ function Activity(props) {
     exitSelMode();
   }
 
+  function pickCat(id) {
+    setForm(function(prev) { return Object.assign({}, prev, { catId: id, catPicked: true }); });
+  }
   function setField(key, val) {
     setForm(function(prev) {
       var next = {};
@@ -21312,7 +21382,7 @@ function Activity(props) {
     setForm(function(prev) {
       var next = {}; for (var k in prev) next[k] = prev[k];
       next.type = "expense"; next.label = p.label; next.amount = String(p.amount);
-      next.catId = p.catId || next.catId;
+      next.catId = ""; next.catPicked = false;
       next.cur = mainSym; next.rate = 1; next.rateLoading = false; next.rateFallback = false;
       return next;
     });
@@ -21353,7 +21423,7 @@ function Activity(props) {
 
   function add() {
     if (!form.amount || !form.label) return;
-    var c = catById(cats, form.catId) || cats[0] || { id: "", name: "Other" };
+    var c = catById(cats, formCatId) || cats[0] || { id: "", name: "Other" };
     var entered = parseFloat(form.amount);
     var foreign = form.cur && form.cur !== mainSym;
     var rate = foreign ? (form.rate || fxStaticRate(form.cur, mainSym)) : 1;
@@ -21375,6 +21445,7 @@ function Activity(props) {
       props.onSavingsMove(props.tx.concat([transferTx]), nextSav);
     } else {
       var tx = { type: form.type, amount: mainAmount, label: form.label, catId: c.id, category: c.name, date: form.date, id: Date.now(), repeat: form.repeat, pending: form.pending, shared: form.shared, owner: form.owner };
+      if (form.catPicked) tx.catPicked = true;
       if (foreign) { tx.origAmount = entered; tx.origCur = form.cur; tx.rate = rate; }
       props.onSaveTx(props.tx.concat([tx]));
     }
@@ -21407,6 +21478,7 @@ function Activity(props) {
       // its transfer flag it would drop out of the ledger (isStatementTransfer
       // reads the category) and out of reach again.
       if (isStatementTransfer(t) && catById(cats, editForm.catId)) delete nt.transfer;
+      if (c.id !== t.catId) nt.catPicked = true;
       if (foreign) { nt.origAmount = entered; nt.origCur = editForm.cur; nt.rate = rate; }
       else { delete nt.origAmount; delete nt.origCur; delete nt.rate; }
       return nt;
@@ -21604,14 +21676,14 @@ function Activity(props) {
         )}
         <AmountField value={form.amount} onAmount={function(e) { setField("amount", e.target.value); }} cur={form.cur} onCur={pickCur} mainSym={mainSym} rate={form.rate} rateLoading={form.rateLoading} rateFallback={form.rateFallback} />
         <FormRow label={tr("txLabel")} value={form.label} onChange={function(e) { setField("label", e.target.value); }} placeholder={form.type === "income" ? "Salary, freelance, gift..." : "Groceries, rent, coffee..."} />
-        <CatPicker label={tr("category")} categories={cats} value={form.catId} onChange={function(id) { setField("catId", id); }} onManage={props.onManageCategories} onCreate={props.onCreateCategory} />
+        <CatPicker label={tr("category")} categories={cats} value={formCatId} onChange={pickCat} onManage={props.onManageCategories} onCreate={props.onCreateCategory} />
         {(function() {
-          var sid = suggestCatId(form.label, props.tx, cats);
-          if (!sid || sid === form.catId) return null;
+          var sid = suggestedCat;
+          if (!sid || sid === formCatId) return null;
           var sc = catById(cats, sid);
           if (!sc) return null;
           return (
-            <button onClick={function() { setField("catId", sid); }}
+            <button onClick={function() { pickCat(sid); }}
               style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 12px", borderRadius: 11, border: "1.5px dashed " + sc.color, background: sc.color + "12", cursor: "pointer", fontFamily: UI, marginTop: -1, marginBottom: 7 }}>
               <CatBadge icon={sc.icon} color={sc.color} size={22} soft={true} />
               <span style={{ flex: 1, minWidth: 0, textAlign: "start", fontSize: 12.5, color: T.ink2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -22122,9 +22194,11 @@ function settleNoteToTx(n) {
 function Notes(props) {
   var cats = props.categories || [];
   var mainSym = _currency.sym;
-  var blankForm = { dir: "owed", amount: "", label: "", catId: (cats[0] || {}).id || "", date: new Date().toISOString().slice(0, 10), cur: mainSym, rate: 1, rateLoading: false, rateFallback: false };
+  var blankForm = { dir: "owed", amount: "", label: "", catId: "", catPicked: false, date: new Date().toISOString().slice(0, 10), cur: mainSym, rate: 1, rateLoading: false, rateFallback: false };
   var _f = useState(blankForm);
   var form = _f[0]; var setForm = _f[1];
+  // Follows the label as it is typed, until the user picks one themselves.
+  var formCatId = form.catPicked ? form.catId : autoCatId(form.label, false, props.tx, cats);
   var _en = useState(null);
   var editNote = _en[0]; var setEditNote = _en[1];
   var _ef = useState(blankForm);
@@ -22140,6 +22214,9 @@ function Notes(props) {
   var _rn = useState("");
   var remNotice = _rn[0]; var setRemNotice = _rn[1];
 
+  function pickCat(id) {
+    setForm(function(prev) { return Object.assign({}, prev, { catId: id, catPicked: true }); });
+  }
   function setField(key, val) {
     setForm(function(prev) {
       var next = {};
@@ -22222,7 +22299,7 @@ function Notes(props) {
 
   function add() {
     if (!form.amount || !form.label) return;
-    var c = catById(cats, form.catId) || cats[0] || { id: "", name: "Other" };
+    var c = catById(cats, formCatId) || cats[0] || { id: "", name: "Other" };
     var entered = parseFloat(form.amount);
     var foreign = form.cur && form.cur !== mainSym;
     var rate = foreign ? (form.rate || fxStaticRate(form.cur, mainSym)) : 1;
@@ -22327,7 +22404,7 @@ function Notes(props) {
         </div>
         <AmountField value={form.amount} onAmount={function(e) { setField("amount", e.target.value); }} cur={form.cur} onCur={pickCur} mainSym={mainSym} rate={form.rate} rateLoading={form.rateLoading} rateFallback={form.rateFallback} />
         <FormRow label={tr("txLabel")} value={form.label} onChange={function(e) { setField("label", e.target.value); }} placeholder="Dinner, loan, ticket..." />
-        <CatPicker label={tr("category")} categories={cats} value={form.catId} onChange={function(id) { setField("catId", id); }} onManage={props.onManageCategories} onCreate={props.onCreateCategory} />
+        <CatPicker label={tr("category")} categories={cats} value={formCatId} onChange={pickCat} onManage={props.onManageCategories} onCreate={props.onCreateCategory} />
         <FormRow label={tr("date")} value={form.date} onChange={function(e) { setField("date", e.target.value); }} type="date" last={true} />
         <BigBtn label={tr("addNote")} onPress={add} disabled={!form.amount || !form.label} />
       </Overlay>
